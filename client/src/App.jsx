@@ -1,0 +1,47 @@
+import React from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import useGetCurrentUser from "./hooks/useGetCurrentUser";
+import { useSelector } from "react-redux";
+import Dashboard from "./pages/Dashboard";
+import Generate from "./pages/Generate";
+import WebsiteEditor from "./pages/Editor";
+import Pricing from "./pages/Pricing";
+import PaymentSuccess from "./pages/PaymentSuccess";
+import LiveSite from "./pages/LiveSite";
+
+export const serverUrl = "https://webbuilder-backend-mhb0.onrender.com";
+
+function App() {
+  useGetCurrentUser();
+
+  const { userData } = useSelector((state) => state.user);
+
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+
+        <Route
+          path="/dashboard"
+          element={userData ? <Dashboard /> : <Home />}
+        />
+
+        <Route path="/generate" element={userData ? <Generate /> : <Home />} />
+
+        <Route
+          path="/editor/:id"
+          element={userData ? <WebsiteEditor /> : <Home />}
+        />
+
+        <Route path="/site/:slug" element={<LiveSite />} />
+
+        <Route path="/pricing" element={<Pricing />} />
+
+        <Route path="/payment-success" element={<PaymentSuccess />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;
